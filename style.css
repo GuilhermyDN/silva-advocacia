@@ -1,0 +1,445 @@
+/* ==========================================================================
+   Silva Advocacia (protótipo)
+   Mobile-first, tema claro com azul-marinho e dourado
+   ========================================================================== */
+
+:root {
+  --marinho: #0d1b2e;
+  --marinho-2: #14273f;
+  --dourado: #b48b3c;
+  --dourado-claro: #d0ab5e;
+  --fundo: #f7f5f0;
+  --branco: #ffffff;
+  --texto: #253242;
+  --cinza: #5d6b7c;
+  --whats: #25d366;
+  --whats-escuro: #1eb658;
+  --borda: rgba(13, 27, 46, 0.1);
+  --sombra: 0 10px 30px rgba(13, 27, 46, 0.08);
+  --fonte-titulo: "Playfair Display", serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fonte-texto);
+  background: var(--branco);
+  color: var(--texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--dourado); text-decoration: none; }
+
+.container {
+  width: min(1100px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 600; color: var(--marinho); }
+
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); margin-bottom: 0.5rem; }
+
+/* --------------------------------------------------------------------------
+   Botões
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-dourado { background: var(--dourado); color: #fff; }
+.btn-dourado:hover { background: var(--dourado-claro); }
+
+.btn-whats { background: var(--whats); color: #fff; }
+.btn-whats:hover { background: var(--whats-escuro); }
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.btn-ghost:hover { border-color: var(--dourado-claro); color: var(--dourado-claro); }
+
+.btn-lg { padding: 0.9rem 1.8rem; font-size: 1.05rem; }
+
+/* --------------------------------------------------------------------------
+   Cabeçalho
+   -------------------------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borda);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--marinho);
+}
+
+.logo span { color: var(--dourado); }
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav a:not(.btn) {
+  color: var(--marinho);
+  font-size: 0.93rem;
+  font-weight: 500;
+}
+
+.nav a:not(.btn):hover { color: var(--dourado); }
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--marinho);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.menu-toggle.aberto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.aberto span:nth-child(2) { opacity: 0; }
+.menu-toggle.aberto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav.aberto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: absolute;
+  top: 68px;
+  left: 0;
+  right: 0;
+  background: var(--branco);
+  border-bottom: 1px solid var(--borda);
+  padding: 1.25rem;
+  box-shadow: var(--sombra);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding: 5.5rem 0 4.5rem;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(13, 27, 46, 0.88) 0%, rgba(13, 27, 46, 0.95) 100%),
+    url("https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1600&q=70&auto=format&fit=crop")
+    center/cover no-repeat var(--marinho);
+}
+
+.hero h1 { color: #fff; }
+
+.hero-tag {
+  display: inline-block;
+  border: 1px solid var(--dourado);
+  color: var(--dourado-claro);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.hero h1 span { color: var(--dourado-claro); }
+
+.hero-sub {
+  max-width: 36rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 1.25rem 0 2rem;
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-stats div { display: flex; flex-direction: column; }
+
+.hero-stats strong {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  color: var(--dourado-claro);
+}
+
+.hero-stats span { color: rgba(255, 255, 255, 0.7); font-size: 0.85rem; }
+
+/* --------------------------------------------------------------------------
+   Seções
+   -------------------------------------------------------------------------- */
+.section { padding: 4.5rem 0; }
+
+.section-alt { background: var(--fundo); }
+
+.section-tag {
+  color: var(--dourado);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-sub {
+  color: var(--cinza);
+  max-width: 38rem;
+  margin-bottom: 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------------- */
+.cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-top: 3px solid transparent;
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover { transform: translateY(-4px); border-top-color: var(--dourado); }
+
+.card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+
+.card h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+
+.card p { color: var(--cinza); font-size: 0.92rem; }
+
+.cards-cta {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--cinza);
+}
+
+/* --------------------------------------------------------------------------
+   O escritório
+   -------------------------------------------------------------------------- */
+.sobre-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.sobre-img img {
+  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  box-shadow: var(--sombra);
+}
+
+.sobre-texto h2 { margin-bottom: 1rem; }
+
+.sobre-texto p { color: var(--cinza); margin-bottom: 1rem; }
+
+.sobre-lista {
+  list-style: none;
+  margin: 1.25rem 0 1.75rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sobre-lista li { padding-left: 1.6rem; position: relative; }
+
+.sobre-lista li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--dourado);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Equipe
+   -------------------------------------------------------------------------- */
+.membro { padding: 0; overflow: hidden; }
+
+.membro img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.membro.img-fallback::before {
+  content: "⚖️";
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  font-size: 3rem;
+  opacity: 0.35;
+  background: var(--fundo);
+}
+
+.membro-info { padding: 1.5rem 1.75rem 1.75rem; }
+
+.membro-oab {
+  color: var(--dourado) !important;
+  font-weight: 600;
+  font-size: 0.85rem !important;
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Depoimentos
+   -------------------------------------------------------------------------- */
+.estrelas { color: var(--dourado); letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+
+.depoimentos .card p { font-size: 0.95rem; color: var(--texto); }
+
+.depoimentos .card footer {
+  margin-top: 1rem;
+  color: var(--cinza);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Contato
+   -------------------------------------------------------------------------- */
+.contato-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.info-bloco { margin-bottom: 1.5rem; }
+
+.info-bloco h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+
+.info-bloco p { color: var(--cinza); }
+
+.horarios { border-collapse: collapse; color: var(--cinza); }
+
+.horarios td { padding: 0.25rem 0; }
+
+.horarios td:first-child { padding-right: 2rem; }
+
+.horarios td:last-child { color: var(--texto); font-weight: 500; }
+
+.horarios-nota { font-size: 0.85rem; margin-top: 0.5rem; }
+
+.contato-mapa iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+}
+
+/* --------------------------------------------------------------------------
+   Rodapé
+   -------------------------------------------------------------------------- */
+.footer {
+  background: var(--marinho);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.footer-inner { display: grid; gap: 0.4rem; }
+
+.footer p { font-size: 0.9rem; }
+
+.footer .logo { font-size: 1.4rem; color: #fff; }
+
+.footer-nota { opacity: 0.55; font-size: 0.8rem; }
+
+/* --------------------------------------------------------------------------
+   Botão flutuante do WhatsApp
+   -------------------------------------------------------------------------- */
+.whats-flutuante {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 60;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--whats);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.whats-flutuante:hover { transform: scale(1.08); }
+
+/* --------------------------------------------------------------------------
+   Telas maiores
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .nav { display: flex; }
+  .menu-toggle { display: none; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .contato-grid { grid-template-columns: 1fr 1.2fr; }
+  .sobre-grid { grid-template-columns: 1fr 1.1fr; }
+}
+
+@media (min-width: 1024px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
